@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee Shop Day Tracker UK: calories and caffeine by size and milk</title>
+<meta name="description" content="Free tracker for 12 Starbucks UK drinks. See calories and caffeine by size and milk, and add up your day.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3ec;color:#1f2f2b;font:17px/1.6 Georgia,serif}
+main{max-width:760px;margin:auto;padding:28px 16px 48px}
+h1{font-size:2.1rem;line-height:1.15;margin:0 0 10px}
+h2{font-size:1.35rem;margin:32px 0 8px}
+a{color:#0d5a69}
+.box{background:#fff;border:1px solid #d6cfbf;border-radius:12px;padding:18px;margin:20px 0;font-family:system-ui,sans-serif}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+label{display:block;font-weight:600}
+select,button{font:inherit;width:100%;min-height:46px;padding:8px 10px;border-radius:8px;border:1px solid #50646c;background:#fff;color:inherit}
+button{background:#0d5a69;border-color:#0d5a69;color:#fff;font-weight:600;cursor:pointer}
+#out{font-size:1.5rem;font-weight:700;margin:16px 0}
+#list{padding:0;list-style:none}
+#list li{border-bottom:1px solid #e5e0d4;padding:8px 0}
+#clear{background:none;color:#0d5a69;border:0;width:auto;text-decoration:underline}
+.t{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 10px;border-bottom:1px solid #d6cfbf;text-align:right}
+th:first-child{text-align:left}
+[hidden]{display:none!important}
+.s{font-size:.92rem;color:#54635e}
+</style>
+</head>
+<body>
+<main>
+<h1>Coffee Shop Day Tracker UK</h1>
+<p>One milky coffee is easy to keep in your head. Three in a day is harder. This page adds them up for you, with calories and caffeine side by side.</p>
+<div class="box">
+<div class="row">
+<label>Drink<select id="d"></select></label>
+<label>Size<select id="z"></select></label>
+<label id="ml">Milk<select id="m"></select></label>
+</div>
+<p id="out" aria-live="polite"></p>
+<button id="add" type="button">Add to my day</button>
+<ul id="list"></ul>
+<p id="sum" aria-live="polite">Add a drink to start your total.</p>
+<button id="clear" type="button" hidden>Clear all</button>
+</div>
+<p class="s">The Food Standards Agency says up to 400 mg of caffeine a day is unlikely to cause adverse effects in adults, and recommends no more than 200 mg a day in pregnancy. Count tea, cola, energy drinks and chocolate too.</p>
+<h2>One latte, seven milks</h2>
+<p>Milk changes a latte more than most people expect. These are the calories in a hot caff&egrave; latte, from the lightest milk to the richest.</p>
+<div class="t"><table>
+<tr><th>Milk</th><th>Short</th><th>Tall</th><th>Grande</th><th>Venti</th></tr>
+<tr><th>Almond</th><td>40</td><td>68</td><td>82</td><td>112</td></tr>
+<tr><th>Skimmed</th><td>56</td><td>94</td><td>115</td><td>156</td></tr>
+<tr><th>Soya</th><td>55</td><td>98</td><td>126</td><td>167</td></tr>
+<tr><th>Coconut</th><td>68</td><td>114</td><td>139</td><td>188</td></tr>
+<tr><th>Semi-skimmed</th><td>74</td><td>124</td><td>151</td><td>204</td></tr>
+<tr><th>Oat</th><td>87</td><td>145</td><td>178</td><td>241</td></tr>
+<tr><th>Whole</th><td>97</td><td>162</td><td>200</td><td>269</td></tr>
+</table></div>
+<h2>Three things worth knowing</h2>
+<ul>
+<li>A Grande latte has the same caffeine as a Tall. The extra calories come from the added milk.</li>
+<li>Oat milk is not the light option here. A Grande oat latte has 178 calories, against 151 with semi-skimmed.</li>
+<li>An Americano gains caffeine with every size, but stays under 15 calories without milk.</li>
+</ul>
+<p>Looking for the drinks in more detail? The full version is the <a href="https://starbuckmenus.co.uk/starbucks-calorie-calculator/">Starbucks calorie calculator for the UK</a>.</p>
+<p class="s">Figures: Starbucks UK autumn 2026 beverage guide. Mocha and hot chocolate include whipped cream. Unofficial fan project, not connected to Starbucks. Recipes change, so check the current official guide for nutrition and allergens.</p>
+</main>
+<script>
+const Z=["Short","Tall","Grande","Venti"],K=["Skimmed","Semi-skimmed","Whole","Almond","Soya","Oat","Coconut"],E=[44.6,89.1,89.1,133.7];
+// kcal: one row per milk in K order, one column per size. A single row means no milk.
+const D={
+"Caffè latte":[E,"56,94,115,156 74,124,151,204 97,162,200,269 40,68,82,112 55,98,126,167 87,145,178,241 68,114,139,188"],
+"Cappuccino":[E,"49,79,99,129 64,103,130,169 84,135,171,221 35,57,71,93 55,89,112,146 76,121,153,198 59,95,120,156"],
+"Flat white":[[89.1],"46 59 76 34 51 68 54"],
+"Caramel macchiato":[E,"86,140,178,227 103,167,214,273 126,204,261,333 70,114,145,185 93,151,193,246 116,188,240,307 98,158,202,257"],
+"Mocha":[[56.7,107.3,113.4,164],"135,208,254,321 146,228,281,358 160,255,316,406 126,189,230,288 140,216,265,336 154,243,301,385 132,201,246,309"],
+"Hot chocolate":[[13.4,20,26.1,32.2],"149,221,276,339 163,246,309,382 182,278,353,439 136,198,246,299 155,231,290,357 174,264,334,414 144,213,265,324"],
+"Pumpkin Spice Latte":[[44.5,89.1,89.1,133.6],"128,185,231,292 141,205,259,331 159,232,297,383 116,166,205,256 134,193,243,308 151,220,281,360 124,178,222,279"],
+"Americano":[[44.6,89.1,133.7,178.2],"4,7,11,14"],
+"English breakfast tea":[[41,41,41,82],"5,5,5,10"],
+"Chamomile tea":[[0,0,0,0],"4,4,4,8"],
+"Hibiscus tea":[[0,0,0,0],"6,6,6,12"],
+"Mint herbal tea":[[0,0,0,0],"4,4,4,9"]};
+const $=i=>document.getElementById(i),fill=(e,a,v)=>{e.replaceChildren(...a.map(x=>new Option(x,x)));if(a.includes(v))e.value=v};
+let day=[],now;
+function show(){
+const [c,t]=D[$("d").value],r=t.split(" ").map(x=>x.split(",").map(Number));
+fill($("z"),Z.slice(0,c.length),$("z").value||"Tall");
+$("ml").hidden=r.length<2;
+const i=Z.indexOf($("z").value),j=r.length<2?0:K.indexOf($("m").value);
+now={n:$("z").value+" "+$("d").value+(r.length<2?", no milk":", "+$("m").value.toLowerCase()+" milk"),k:r[j][i],c:c[i]};
+$("out").textContent=now.k+" kcal, "+Math.round(now.c)+" mg caffeine";
+}
+function total(){
+$("list").replaceChildren(...day.map(x=>{const l=document.createElement("li");l.textContent=x.n+": "+x.k+" kcal, "+Math.round(x.c)+" mg caffeine";return l}));
+const k=day.reduce((a,x)=>a+x.k,0),c=Math.round(day.reduce((a,x)=>a+x.c,0));
+$("sum").textContent=day.length?"Total: "+k+" kcal and "+c+" mg caffeine ("+(c>400?c-400+" mg over":c+" mg of")+" the 400 mg daily guide for adults).":"Add a drink to start your total.";
+$("clear").hidden=!day.length;
+}
+fill($("d"),Object.keys(D));fill($("z"),Z,"Tall");fill($("m"),K,"Semi-skimmed");
+["d","z","m"].forEach(i=>$(i).onchange=show);
+$("add").onclick=()=>{day.push(now);total()};
+$("clear").onclick=()=>{day=[];total()};
+show();
+</script>
+</body>
+</html>
