@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee Spend Calculator UK: What Your Takeaway Coffee Costs a Year</title>
+<meta name="description" content="Work out what your takeaway coffee habit costs each week, month and year in the UK, and what swapping a few cups for home coffee would save.">
+<style>
+body{font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:24px 16px;color:#222;background:#fbf8f3}
+h1{font-size:1.7rem;line-height:1.25}
+h2{font-size:1.2rem;margin-top:2rem}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input{font:inherit;padding:10px;width:100%;box-sizing:border-box;border:1px solid #8a7f72;border-radius:6px;background:#fff;color:#222}
+.out{background:#fff;border:1px solid #d9cfc2;border-radius:8px;padding:16px;margin-top:20px}
+.out p{margin:6px 0}
+a{color:#1b5e3f}
+</style>
+</head>
+<body>
+<h1>What does your takeaway coffee cost a year?</h1>
+<p>Put in your own numbers. Nothing is saved or sent anywhere.</p>
+<label for="price">Price of your usual drink (£)</label>
+<input id="price" type="number" min="0" step="0.05" value="4.00">
+<label for="cups">Takeaway cups a week</label>
+<input id="cups" type="number" min="0" step="1" value="5">
+<label for="swap">Cups a week you could make at home instead</label>
+<input id="swap" type="number" min="0" step="1" value="2">
+<label for="home">Cost of a cup at home (£)</label>
+<input id="home" type="number" min="0" step="0.05" value="0.50">
+<div class="out" aria-live="polite">
+<p>A week: <strong id="w"></strong></p>
+<p>A month: <strong id="m"></strong></p>
+<p>A year: <strong id="y"></strong></p>
+<p>Saved in a year by swapping: <strong id="s"></strong></p>
+</div>
+<h2>How it works</h2>
+<p>A year is counted as 52 weeks, and a month as a twelfth of that. The starting numbers are only examples, so change them to match your own order. If you don't know the price of your drink, <a href="https://starbuckmenus.co.uk/">Starbuck Menus UK</a> lists Starbucks UK prices, though they vary from store to store.</p>
+<p>See also: <a href="index.html">the coffee day tracker</a> for calories and caffeine.</p>
+<p><small>An independent project, not connected to Starbucks.</small></p>
+<script>
+var ids=["price","cups","swap","home"];
+function val(id){return Math.max(0,parseFloat(document.getElementById(id).value)||0)}
+function gbp(n){return "£"+n.toFixed(2)}
+function run(){
+  var p=val("price"),c=val("cups"),s=Math.min(val("swap"),c),h=val("home"),y=p*c*52;
+  document.getElementById("w").textContent=gbp(p*c);
+  document.getElementById("m").textContent=gbp(y/12);
+  document.getElementById("y").textContent=gbp(y);
+  document.getElementById("s").textContent=gbp(Math.max(0,(p-h)*s*52));
+}
+ids.forEach(function(i){document.getElementById(i).addEventListener("input",run)});
+run();
+</script>
+</body>
+</html>
